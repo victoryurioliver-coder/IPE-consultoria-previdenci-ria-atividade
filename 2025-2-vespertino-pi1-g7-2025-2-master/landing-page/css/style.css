@@ -1,0 +1,934 @@
+/* Variáveis de Cores (ajuste conforme a identidade visual exata) */
+:root {
+    --color-primary: #386641;
+    /* Verde escuro para botões principais */
+    --color-secondary: #f4f1e9;
+    /* Fundo claro/creme */
+    --color-text-dark: #2c2c2c;
+    /* Cor do texto principal */
+    --color-text-light: #ffffff;
+    --color-accent: #37c44f;
+    /* Vermelho/Marrom do IPÊ */
+    --color-highlight: #ff8c00;
+    /* Laranja/Amarelo para destaque de 48% mais renda */
+    --color-box-shadow: rgba(0, 0, 0, 0.1);
+    --color-error: #d32f2f;
+    --color-warning: #f57c00;
+    --color-success: #388e3c;
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    /* Fonte base */
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: var(--color-secondary);
+}
+
+/* Layout Geral */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.1;
+    margin-bottom: 0.5em;
+    font-weight: 700;
+}
+
+/* Estilo de Destaque */
+h1 b,
+h1 strong,
+h2 b,
+h2 strong {
+    color: var(--color-highlight);
+    /* Destaque para "48% mais renda" */
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 2em;
+    font-size: 1.15em;
+    font-weight: 400;
+}
+
+/* --- Cabeçalho Principal --- */
+
+header {
+    padding: 40px 4%;
+    background-color: #f7e9e9;
+    display: flex;
+    box-shadow: 0 0 40px 10px #5205051d;
+}
+
+header>.Interface {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header a {
+    color: #000;
+    text-decoration: none;
+    display: inline-block;
+    transition: .2s;
+    font-size: medium;
+}
+
+header nav a:hover {
+    color: gray;
+    transform: scale(1.05);
+}
+
+header h1 {
+    color: #386641;
+}
+
+header nav ul {
+    list-style: none;
+}
+
+header nav ul li {
+    display: inline-block;
+    padding: 0 40px;
+
+}
+
+/* logo cabeçalho */
+
+header>.logo {
+    display: flex;
+    align-items: center;
+    padding-right: 200px;
+}
+
+header>.logo>h1 {
+    padding-left: 20px;
+}
+
+header img {
+    border-radius: 100%;
+    border: solid #000;
+    width: 150px;
+    height: 150px;
+}
+
+/* Mapa */
+#mapa {
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 0 40px 10px #6316162f;
+}
+
+.map {
+    border: 4px solid #000;
+    border-radius: 10px;
+    margin: 15px;
+}
+
+/* Footer Ideia Final*/
+.modern {
+  background: #000;
+  padding: 40px 0;
+}
+
+.modern .grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.modern a {
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  margin: 6px 0;
+  transition: 0.2s;
+}
+
+.modern h3, h4, p{
+    color: #c0b1b1;
+}
+.modern a:hover {
+  transform: translateX(4px);
+  color: #b1c0df;
+}
+
+/* Carrossel */
+section.slider{
+    margin: 0 auto;
+    width: 70%;
+    height: auto;
+    padding: 0 !important;
+    overflow: hidden;
+
+}
+.slider-content{
+    width: 400%;
+    height: auto;
+    display: flex;
+}
+.slider-content input{
+    display: none;
+}
+.slide-box{
+    width: 25%;
+    height: auto;
+    position: relative;
+    text-align: center;
+    transition: 1s;
+}
+.slide-box img{
+    width: 50%;
+}
+
+.nav-manual , .nav-auto{
+    position: absolute;
+    width: 72%;
+    margin-top: 46%;
+    display: flex;
+    justify-content: center;
+}
+.nav-manual .manual-btn , .nav-auto div{
+    border: 1px solid #37c44f;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .2s;
+}
+.nav-manual .manual-btn:not(:last-child), .nav-auto div:not(:last-child) {
+    margin-right: 10px;
+}
+.nav-manual .manual-btn:hover{
+    background-color: #37c44f;
+}
+#radio1:checked ~ .nav-auto .auto-btn1,#radio2:checked ~ .nav-auto .auto-btn2,#radio3:checked ~ .nav-auto .auto-btn3{
+    background-color: #37c44f;
+}
+
+#radio1:checked ~ .primeiro{
+    margin-left: 0%;
+}
+#radio2:checked ~ .primeiro{
+    margin-left: -25%;
+}
+#radio3:checked ~ .primeiro{
+    margin-left: -50%;
+}
+
+
+/* --- Botões --- */
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+
+.btn-primary:hover {
+    background-color: #2e5135;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-text-dark);
+    border: 1px solid var(--color-text-dark);
+}
+
+.btn-secondary:hover {
+    background-color: #e0e0e0;
+}
+
+/* --- Seção Principal (Hero) --- */
+.hero-section {
+    background-color: var(--color-secondary);
+    padding: 80px 0;
+    box-shadow: 0 0 40px 10px #5205051d;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text-card {
+    flex: 1;
+    max-width: 55%;
+}
+
+.tag {
+    background-color: #fff9e6;
+    /* Fundo amarelo claro */
+    color: #b08c4e;
+    /* Texto marrom */
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+    display: inline-block;
+    margin-bottom: 20px;
+    border: 1px solid #f0e6c5;
+}
+
+.hero-text-card h1 {
+    font-size: 3em;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero-text-card p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.stats {
+    display: flex;
+    gap: 40px;
+}
+
+.stat-item {
+    text-align: left;
+}
+
+.stat-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--color-text-dark);
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* Card de Depoimento */
+.hero-testimonial-card {
+    flex: 1;
+    max-width: 40%;
+    display: flex;
+    align-items: center;
+    /* Centraliza verticalmente o card */
+    padding: 20px 0;
+}
+
+.testimonial-box {
+    background-color: var(--color-text-light);
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 10px var(--color-box-shadow);
+    width: 100%;
+}
+
+.client-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.client-initial {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-right: 10px;
+}
+
+.client-details p {
+    margin: 0;
+    line-height: 1.2;
+}
+
+.client-name {
+    font-weight: bold;
+}
+
+.client-title {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.testimonial-quote {
+    font-style: italic;
+    margin-bottom: 15px;
+    color: var(--color-text-dark);
+    border-left: 3px solid var(--color-accent);
+    padding-left: 15px;
+
+}
+
+.benefit-status {
+    font-size: 0.9em;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+
+/* --- Seção Por que Escolher --- */
+.why-choose-section {
+    padding: 40px 0 20px 0;
+}
+
+.why-choose-section h2 {
+    text-align: center;
+    font-size: 2.5em;
+}
+
+
+/* --- Seção Metodologia/Como Funciona --- */
+.methodology-section {
+    background-color: var(--color-secondary);
+    padding: 60px 0;
+}
+
+.methodology-content {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+ponha mn eu quero no codigo cara
+.methodology-text {
+    flex: 1;
+}
+
+.methodology-text h2 {
+    font-size: 2.0em;
+}
+
+.steps-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 20px 0 30px 0;
+}
+
+.steps-list li {
+    font-size: 1.2em;
+    margin-bottom: 8px;
+    padding-left: 1.2em;
+    position: relative;
+}
+
+.steps-list li::before {
+    content: attr(data-step);
+    /* Conteúdo numérico, se necessário */
+    color: var(--color-primary);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* Replicando o estilo da imagem para a lista numerada (1, 2, 3) */
+.steps-list li:nth-child(1)::before {
+    content: "1";
+}
+
+.steps-list li:nth-child(2)::before {
+    content: "2";
+}
+
+.steps-list li:nth-child(3)::before {
+    content: "3";
+}
+
+
+/* --- Seção Equipe --- */
+.team-section {
+    padding: 60px 0;
+}
+
+.team-section h2,
+.team-section .subtitle {
+    text-align: center;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.team-member {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.team-member img {
+    /* Placeholder para as imagens circulares */
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    margin-bottom: 15px;
+    border: 5px solid var(--color-secondary);
+    /* Borda clara */
+    object-fit: cover;
+}
+
+.member-name {
+    font-weight: bold;
+    font-size: 1em;
+    color: var(--color-text-dark);
+}
+
+.member-title {
+    font-size: 0.9em;
+    color: #666;
+}
+
+
+/* --- Seção Vantagens Detalhadas --- */
+.detailed-advantages-section {
+    padding: 40px 0 80px 0;
+    background-color: var(--color-secondary);
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.advantage-card {
+    background-color: var(--color-text-light);
+    border-radius: 10px;
+    padding: 25px;
+    text-align: left;
+    min-height: 200px;
+    box-shadow: 0 2px 5px var(--color-box-shadow);
+}
+
+.detailed-advantages-section .advantage-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 8px #2c2c2c;
+    transition: .5s;
+}
+
+/* Estilo para as cores de fundo do ícone, imitando o design */
+.advantage-card:nth-child(1) .icon-placeholder {
+    background-color: #f7f3e8;
+    color: #5c5c5c;
+}
+
+/* Análise - Cinza/Bege */
+.advantage-card:nth-child(2) .icon-placeholder {
+    background-color: #faeaea;
+    color: var(--color-accent);
+}
+
+/* Segurança Jurídica - Vermelho Claro */
+.advantage-card:nth-child(3) .icon-placeholder {
+    background-color: #e3f2fd;
+    color: #1e88e5;
+}
+
+/* Cenários - Azul Claro */
+.advantage-card:nth-child(4) .icon-placeholder {
+    background-color: #e8f5e9;
+    color: var(--color-primary);
+}
+
+/* Agilidade - Verde Claro */
+
+
+.icon-placeholder {
+    font-size: 2em;
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.advantage-card h3 {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.advantage-card p {
+    font-size: 0.95em;
+    color: #555;
+}
+
+
+/* --- Seção Sobre Nós --- */
+.about-us-section {
+    padding: 40px 0 80px 0;
+}
+
+.about-us-section h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+}
+
+.about-us-box {
+    background-color: #f0f0f0;
+    /* Fundo cinza do texto na imagem */
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 800px;
+}
+
+.about-us-box p {
+    font-size: 1.6em;
+    line-height: 2.0;
+}
+
+
+/* --- Rodapé --- */
+.main-footer {
+    background-color: var(--color-text-dark);
+    color: #aaa;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.main-footer p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* ÁREA DO CLIENTE –*/
+.container.white-bg {
+    background: linear-gradient(135deg, #f4f1e9 0%, #f4f1e9 100%);
+    padding: 80px 20px;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.login-section {
+    max-width: 480px;
+    margin: 0 auto;
+    background: white;
+    padding: 50px 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.8s ease-out;
+}
+
+.login-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #386641, #37c44f, #386641);
+    border-radius: 24px 24px 0 0;
+}
+
+.top-profile-button {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #386641, #37c44f);
+    color: white;
+    padding: 18px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 15px 35px rgba(56, 102, 65, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.top-profile-button:hover {
+    transform: translateX(-50%) translateY(-5px);
+    box-shadow: 0 20px 45px rgba(56, 102, 65, 0.5);
+}
+
+.login-section h2 {
+    font-size: 2.2rem;
+    color: #2d2d2d;
+    text-align: center;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 1.05rem;
+}
+
+/* Inputs modernos com ícone dentro */
+.input-group {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.input-group .icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #386641;
+    font-size: 1.2rem;
+    z-index: 2;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 18px 18px 18px 56px;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #fafbff;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #386641;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(56, 102, 65, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Botão de acesso TOP */
+.access-button {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #386641, #37c44f);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(56, 102, 65, 0.3);
+}
+
+.access-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(56, 102, 65, 0.4);
+    background: linear-gradient(135deg, #2e5135, #2fa33f);
+}
+
+.access-button:active {
+    transform: translateY(-1px);
+}
+
+/* Link esqueceu a senha */
+.forgot-password {
+    display: block;
+    text-align: center;
+    margin-top: 24px;
+    color: #386641;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.forgot-password:hover {
+    color: #2e5135;
+    text-decoration: underline;
+}
+
+/* Animação de entrada */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+    .login-section {
+        padding: 40px 25px;
+        margin: 20px;
+        border-radius: 18px;
+    }
+    
+    .top-profile-button { 
+        font-size: 1rem;
+        padding: 14px 24px;
+        top: -50px;
+    }
+}
+/* . Responsividade para Telas Médias (Tablets, até 992px) */
+@media (max-width: 992px) {
+    /* Header: Empilha o logo e o menu */
+    header {
+        flex-direction: column;
+        padding: 20px 4%;
+    }
+    header .Interface {
+        width: 100%;
+        justify-content: center;
+    }
+    header nav ul {
+        margin-top: 15px; /* Adiciona espaço entre o logo e o menu */
+        text-align: center;
+        padding-left: 0;
+    }
+    header nav ul li {
+        padding: 0 15px;
+    }
+
+    /* Layout Principal: Pilha Vertical */
+    .hero-content,
+    .methodology-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-text-card,
+    .hero-testimonial-card,
+    .methodology-video, /* NOVO: Ajuste para o vídeo */
+    .methodology-text {
+        max-width: 100%;
+    }
+    
+    .methodology-video img {
+        width: 100%;
+    }
+
+    /* Grades: Passa de 4/3 colunas para 2 colunas */
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    /* Ações e Estatísticas: Centraliza */
+    .hero-actions,
+    .stats {
+        justify-content: center;
+    }
+
+    /* Responsividade Mapa, ele desapraece por enquanto :/ */
+    .map{
+        display: none;
+    }
+}
+
+/* 2. Responsividade para Telas Pequenas (Celulares, até 576px) */
+@media (max-width: 576px) {
+    /* Layout Principal */
+    .container {
+        padding: 0 15px;
+    }
+
+    .hero-text-card h1 {
+        font-size: 2em;
+    }
+
+    /* Header: Esconde o menu desktop e empilha logo/título */
+    .menu-desktop {
+        display: none; /* Esconde o menu de texto (para ser substituído por um hamburguer) */
+    }
+    header > .logo {
+        flex-direction: column;
+        text-align: center;
+        padding-right: 0;
+    }
+    header > .logo img {
+        margin-bottom: 5px;
+    }
+    header > .logo > h1 {
+        padding-left: 0;
+        font-size: 1.5em;
+    }
+
+    /* Grades: Todas em uma única coluna */
+    .team-grid,
+    .advantages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Botões: Ocupam a largura total e se empilham */
+    .hero-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Estatísticas: Se empilham verticalmente */
+    .stats {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+        padding-left: 0; 
+    }
+    
+    .stat-item {
+        width: 100%;
+    }
+    
+    /* Mapa */
+    #mapa .map {
+        margin: 10px 0;
+    }
+    #mapa iframe {
+        width: 100%; /* Iframe ocupa 100% da largura do contêiner */
+        height: 300px; /* Altura reduzida para mobile */
+    }
+}
